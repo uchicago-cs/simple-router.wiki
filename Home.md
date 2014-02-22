@@ -20,29 +20,110 @@ Additional requirements are laid out in the 'Requirements' section.
 ## Mininet
 This project runs on top of Mininet. Mininet allows you to emulate a topology on a single machine. It provides the needed isolation between the emulated nodes so that your router node can process and forward real Ethernet frames between the hosts like a real router. 
 
-For this project, we will provide each team with an EC2 instance that is running all the necessary Mininet software. You will receive an e-mail with the hostname of your EC2 instance, which we will refer to as `$EC2_HOST` in this document. You will be logging into this machine to run the Mininet software **but you should not do any development on that machine**. You should also **not clone your GitHub repository on that machine**. You should do all your work on a CS machine, or on your machine. You will only use the EC2 instance to run Mininet, which your project will need to emulate a network topology (your code, running on your machine, will seamlessly connect to Mininet on the EC2 machine).
+For this project, we will provide each team with an EC2 instance (a virtual machine running on Amazon EC2) that is running all the necessary Mininet software. You will receive an e-mail with the hostname of your EC2 instance, which we will refer to as `$EC2_HOST` in this document. This e-mail will also include your username and password on that machine.
+
+You will be SSH'ing into this machine to run the Mininet software **but you should not do any development on that machine**. You should also **not clone your GitHub repository on that machine**. You should do all your work on a CS machine, or on your machine. You will only use the EC2 instance to run Mininet, which your project will need to emulate a network topology (your code, running on your machine, will seamlessly connect to Mininet on the EC2 machine).
 
 You don't have to know how Mininet works to complete this project, but more information about Mininet (if you're curious) is available [here](http://mininet.org). If you are feeling adventurous and want to set up Mininet on your own machine, please see the [[Mininet Host Setup]] page.
 
 
-## Getting Started
+## Running Mininet on your EC2 instance
 
-First of all, make sure you [add the Simple Router code](https://github.com/uchicago-cs/cmsc23300/wiki/Uploading-the-initial-code-to-your-repository) to your repository.
-Please refer to [[Environment Setup]] for setting up the environment.
+You will need to perform the following steps only once (unless something goes really wrong with your code, and you make Mininet crash, in which case you will need to repeat these steps to restart Mininet). These steps involve running several commands concurrently on the EC2 instance, so we suggest you use [GNU Screen](http://www.gnu.org/software/screen/) or [tmux](http://tmux.sourceforge.net/) to be able to run multiple terminals through a single SSH connection.
 
-### Check Out Starter Code
+SSH into your EC2 instance and, on one terminal, run the following:
+
 ```no-highlight
-cd ~
-git clone https://huangty@bitbucket.org/huangty/cs144_lab3.git
-cd cs144_lab3/
-git checkout --track remotes/origin/standalone
+> cd ~/simple-router/
+> ./run_mininet.sh
 ```
 
-### Install Simple Router POX module
-```no-highlight
-cd ~/cs144_lab3
-./config.sh
+You should see the following output: 
+
 ```
+*** Shutting down stale SimpleHTTPServers
+*** Shutting down stale webservers
+server1 192.168.2.2
+server2 172.64.3.10
+client 10.0.1.100
+sw0-eth1 192.168.2.1
+sw0-eth2 172.64.3.1
+sw0-eth3 10.0.1.1
+*** Successfully loaded ip settings for hosts
+ {'server1': '192.168.2.2', 'sw0-eth3': '10.0.1.1', 'sw0-eth1': '192.168.2.1', '
+sw0-eth2': '172.64.3.1', 'client': '10.0.1.100', 'server2': '172.64.3.10'}
+*** Creating network
+*** Creating network
+*** Adding controller
+Unable to contact the remote controller at 127.0.0.1:6633
+*** Adding hosts:
+client server1 server2
+*** Adding switches:
+sw0
+*** Adding links:
+(client, sw0) (server1, sw0) (server2, sw0)
+*** Configuring hosts
+client server1 server2
+*** Starting controller
+*** Starting 1 switches
+sw0
+*** setting default gateway of host server1
+server1 192.168.2.1
+*** setting default gateway of host server2
+server2 172.64.3.1
+*** setting default gateway of host client
+client 10.0.1.1
+*** Starting SimpleHTTPServer on host server1
+*** Starting SimpleHTTPServer on host server2
+*** Starting CLI:
+mininet> 
+```
+
+Keep this terminal open (do not put Mininet in the background with Ctrl-Z) and open a new terminal on the EC2 instance. On that new terminal, run the following:
+
+```no-highlight
+> cd ~/simple-router/
+> ./run_pox.sh
+```
+
+You should be able to see some output like the following:
+
+```
+POX 0.0.0 / Copyright 2011 James McCauley
+DEBUG:.home.ubuntu.simple-router.pox_module.cs144.ofhandler:*** ofhandler: Successfully loaded ip settings for hosts
+ {'server1': '192.168.2.2', 'sw0-eth3': '10.0.1.1', 'sw0-eth1': '192.168.2.1', 'sw0-eth2': '172.64.3.1', 'client': '10.0.1.100', 'server2': '172.64.3.10'}
+
+INFO:.home.ubuntu.simple-router.pox_module.cs144.srhandler:created server
+DEBUG:.home.ubuntu.simple-router.pox_module.cs144.srhandler:SRServerListener listening on 8888
+DEBUG:core:POX 0.0.0 going up...
+DEBUG:core:Running on CPython (2.7.3/Sep 26 2013 20:03:06)
+INFO:core:POX 0.0.0 is up.
+This program comes with ABSOLUTELY NO WARRANTY.  This program is free software,
+and you are welcome to redistribute it under certain conditions.
+Type 'help(pox.license)' for details.
+DEBUG:openflow.of_01:Listening for connections on 0.0.0.0:6633
+Ready.
+POX> 
+```
+**Please note that you have to wait for Mininet to connect to the POX controller before you continue to the next step**. Once Mininet has connected, you will see the following output:
+
+```
+DEBUG:.home.ubuntu.simple-router.pox_module.cs144.ofhandler:Connection [Con 1/20501025951310]
+DEBUG:.home.ubuntu.simple-router.pox_module.cs144.srhandler:SRServerListener catch RouterInfo even, info={'eth3': ('10.0.1.1', '76:3f:55:68:7f:d1', '10Gbps', 3), 'eth2': ('172.64.3.1', '1a:39:e3:5a:52:1a', '10Gbps', 2), 'eth1': ('192.168.2.1', '9a:be:de:2e:2e:13', '10Gbps', 1)}, rtable=[('10.0.1.100', '10.0.1.100', '255.255.255.255', 'eth3'), ('192.168.2.2', '192.168.2.2', '255.255.255.255', 'eth1'), ('172.64.3.10', '172.64.3.10', '255.255.255.255', 'eth2')]
+```
+
+Mininet is now running on your EC2 instance.
+
+### Testing Mininet
+
+This project includes a reference solution that can help you check how your router should behave. We will use it now to check whether you've correctly set up Mininet. The reference solution is a binary executable called `sr_solution` in the root of your `simple-router` directory in your repository. This executable will only work on 64-bit Linux systems.
+
+On the `simple-router` directory of your repository on your machine (**not on the EC2 instance**) run the following:
+
+```no-highlight
+> ./sr_solution -s $EC2_HOST
+```
+
 
 ### Configuration Files
 There are two configuration files. 
@@ -67,133 +148,48 @@ sw0-eth3 10.0.1.1
 172.64.3.10  172.64.3.10  255.255.255.255 eth2
 ```
 
-### Test Connectivity of Your Emulated Topology
-#### Configure the environment by running the config.sh file
-```no-highlight
-> cd ~/cs144_lab3/
-> ./config.sh
-```
-#### Start Mininet emulation by using the following command
-```no-highlight
-> cd ~/cs144_lab3/
-> ./run_mininet.sh
-```
-You should be able to see some output like the following: 
-
-```
-*** Shutting down stale SimpleHTTPServers  
-*** Shutting down stale webservers  
-server1 192.168.2.2
-server2 172.64.3.10
-client 10.0.1.100
-sw0-eth1 192.168.2.1
-sw0-eth2 172.64.3.1
-sw0-eth3 10.0.1.1
-*** Successfully loaded ip settings for hosts
- {'server1': '192.168.2.2', 'sw0-eth3': '10.0.1.1', 'sw0-eth1': '192.168.2.1', 'sw0-eth2': '172.64.3.1', 'client': '10.0.1.100', 'server2': '172.64.3.10'}
-*** Creating network
-*** Creating network
-*** Adding controller
-*** Adding hosts:
-client server1 server2 
-*** Adding switches:
-sw0 
-*** Adding links:
-(client, sw0) (server1, sw0) (server2, sw0) 
-*** Configuring hosts
-client server1 server2 
-*** Starting controller
-*** Starting 1 switches
-sw0 
-*** setting default gateway of host server1
-server1 192.168.2.1
-*** setting default gateway of host server2
-server2 172.64.3.1
-*** setting default gateway of host client
-client 10.0.1.1
-*** Starting SimpleHTTPServer on host server1 
-*** Starting SimpleHTTPServer on host server2 
-*** Starting CLI:
-mininet> 
-```
-Keep this terminal open, as you will need the mininet command line for debugging. Now, use another terminal to continue the next step. (Do not press ctrl-z.) 
-
-Mininet requires a controller, which we implemented in POX (revision `f95dd1a81584d716823bbf565fa68254416af603`). To run the controller, use the following command:
-
-```no-highlight
-> cd ~/cs144_lab3/
-> ln -s ../pox
-> ./run_pox.sh
-```
-You should be able to see some output like the following:
-
-```
-POX 0.0.0 / Copyright 2011 James McCauley
-DEBUG:.home.ubuntu.cs144_lab3.pox_module.cs144.ofhandler:*** ofhandler: Successfully loaded ip settings for hosts
- {'server1': '192.168.2.2', 'sw0-eth3': '10.0.1.1', 'sw0-eth1': '192.168.2.1', 'sw0-eth2': '172.64.3.1', 'client': '10.0.1.100', 'server2': '172.64.3.10'}
-
-INFO:.home.ubuntu.cs144_lab3.pox_module.cs144.srhandler:created server
-DEBUG:.home.ubuntu.cs144_lab3.pox_module.cs144.srhandler:SRServerListener listening on 8888
-DEBUG:core:POX 0.0.0 going up...
-DEBUG:core:Running on CPython (2.7.3/Aug 1 2012 05:14:39)
-INFO:core:POX 0.0.0 is up.
-This program comes with ABSOLUTELY NO WARRANTY.  This program is free software,
-and you are welcome to redistribute it under certain conditions.
-Type 'help(pox.license)' for details.
-DEBUG:openflow.of_01:Listening for connections on 0.0.0.0:6633
-Ready.
-POX> 
-```
-**Please note that you have to wait for Mininet to connect to the POX controller before you continue to the next step**. Once Mininet has connected, you will see the following output:
-
-```
-INFO:openflow.of_01:[Con 1/249473472573510] Connected to e2-e5-11-b6-b0-46
-DEBUG:.home.ubuntu.cs144_lab3.pox_module.cs144.ofhandler:Connection [Con 1/249473472573510]
-DEBUG:.home.ubuntu.cs144_lab3.pox_module.cs144.srhandler:SRServerListener catch RouterInfo even, info={'eth3': ('10.0.1.1', '86:05:70:7e:eb:56', '10Gbps', 3), 'eth2': ('172.64.3.1', 'b2:9e:54:d8:9d:cd', '10Gbps', 2), 'eth1': ('192.168.2.1', '36:61:7c:4f:b6:7b', '10Gbps', 1)}, rtable=[]
-```
-Keep POX running. Now, open yet another terminal to continue the next step.  (Don't press ctrl-z.)
-
 Now you are ready to test out the connectivity of the environment setup. To do so, run the binary file of the solution, `sr_solution`:
 
 ```no-highlight
 > cd ~/cs144_lab3/
 > ./sr_solution
 ```
-You should be able to see some output like the following:
+You should see the following output (with your username instead of `borja`):
 
 ```
+Using VNS sr stub code revised 2009-10-14 (rev 0.20)
 Loading routing table from server, clear local routing table.
 Loading routing table
 ---------------------------------------------
-Destination     Gateway         Mask    Iface
-10.0.1.100              10.0.1.100      255.255.255.255 eth3
-192.168.2.2             192.168.2.2     255.255.255.255 eth1
-172.64.3.10             172.64.3.10     255.255.255.255 eth2
+Destination	Gateway		Mask	Iface
+10.0.1.100		10.0.1.100	255.255.255.255	eth3
+192.168.2.2		192.168.2.2	255.255.255.255	eth1
+172.64.3.10		172.64.3.10	255.255.255.255	eth2
 ---------------------------------------------
-Client ubuntu connecting to Server localhost:8888
+Client borja connecting to Server ec2-54-212-167-188.us-west-2.compute.amazonaws.com:8888
 Requesting topology 0
-successfully authenticated as ubuntu
+successfully authenticated as borja
 Loading routing table from server, clear local routing table.
 Loading routing table
 ---------------------------------------------
-Destination     Gateway         Mask    Iface
-10.0.1.100              10.0.1.100      255.255.255.255 eth3
-192.168.2.2             192.168.2.2     255.255.255.255 eth1
-172.64.3.10             172.64.3.10     255.255.255.255 eth2
+Destination	Gateway		Mask	Iface
+10.0.1.100		10.0.1.100	255.255.255.255	eth3
+192.168.2.2		192.168.2.2	255.255.255.255	eth1
+172.64.3.10		172.64.3.10	255.255.255.255	eth2
 ---------------------------------------------
 Router interfaces:
-eth3    HWaddr86:05:70:7e:eb:56
-        inet addr 10.0.1.1
-eth2    HWaddrb2:9e:54:d8:9d:cd
-        inet addr 172.64.3.1
-eth1    HWaddr36:61:7c:4f:b6:7b
-        inet addr 192.168.2.1
+eth3	HWaddr76:3f:55:68:7f:d1
+	inet addr 10.0.1.1
+eth2	HWaddr1a:39:e3:5a:52:1a
+	inet addr 172.64.3.1
+eth1	HWaddr9a:be:de:2e:2e:13
+	inet addr 192.168.2.1
  <-- Ready to process packets --> 
 ```
 
 In this particular setup, 192.168.2.2 is the IP for `server1`, and 172.64.3.10 is the IP for `server2`.  You can find the IP addresses in your `IP_CONFIG` file.
 
-Now, back to the terminal where Mininet is running. To issue an command on the emulated host, type the host name followed by the command in the Mininet console. For example, the following command issues 3 pings from the `client` to `server1`.
+Now, go back to the terminal on your EC2 instance where Mininet is running. To issue a command on the emulated host, type the host name followed by the command in the Mininet console. For example, the following command issues 3 pings from the `client` to `server1`.
 
 ```no-highlight
 mininet> client ping -c 3 192.168.2.2
@@ -201,9 +197,9 @@ mininet> client ping -c 3 192.168.2.2
 You should be able to see the following output. 
 ```
 PING 192.168.2.2 (192.168.2.2) 56(84) bytes of data.
-64 bytes from 192.168.2.2: icmp_req=1 ttl=63 time=66.9 ms
-64 bytes from 192.168.2.2: icmp_req=2 ttl=63 time=49.9 ms
-64 bytes from 192.168.2.2: icmp_req=3 ttl=63 time=68.8 ms
+64 bytes from 192.168.2.2: icmp_req=1 ttl=63 time=128 ms
+64 bytes from 192.168.2.2: icmp_req=2 ttl=63 time=162 ms
+64 bytes from 192.168.2.2: icmp_req=3 ttl=63 time=157 ms
 ```
 
 You can also use traceroute to see the route between client to server1.
@@ -213,11 +209,11 @@ mininet> client traceroute -n 192.168.2.2
 You should be able to see the following output. 
 ```
 traceroute to 192.168.2.2 (192.168.2.2), 30 hops max, 60 byte packets
- 1  10.0.1.1  146.069 ms  143.739 ms  143.523 ms
- 2  192.168.2.2  226.260 ms  226.070 ms  225.868 ms
+ 1  10.0.1.1  107.349 ms  166.890 ms  166.719 ms
+ 2  192.168.2.2  390.199 ms  391.087 ms  391.894 ms
 ```
 
-Finally, to test the web server is properly working at the server1 and server2, issue an HTTP request by using _wget_ or _curl_.
+Finally, to test the web server is properly working at the server1 and server2 hosts, issue an HTTP request by using _wget_ or _curl_.
 ```no-highlight
 mininet> client wget http://192.168.2.2
 ```
@@ -233,7 +229,9 @@ Saving to: `index.html'
 
 2012-12-17 06:52:24 (17.2 MB/s) - `index.html' saved [161/161]
 ```
-If you stop the “./sr_solution”, you will find the ping/traceroute/wget won’t work anymore. In this assignment, you will replicate the functionality of sr_solution. To help you get started, we provide some starter code described in the following section..
+If you look at the contents of the `~/simple-router/` directory on your EC2 hosts, you will be able to see the index.html file.
+
+In this assignment, you will replicate the functionality of sr_solution. To help you get started, we provide some starter code described in the following section..
 
 ## Starter Code 
 You should now have all the pieces needed to build and run the router:
