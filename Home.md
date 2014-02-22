@@ -393,24 +393,6 @@ Below are some functions you may find useful:
 * `print_hdrs(uint8_t *buf, uint32_t length)` - Prints out all possible headers starting from the Ethernet header in the packet
 * `print_addr_ip_int(uint32_t ip)` - Prints out a formatted IP address from a uint32_t. Make sure you are passing the IP address in the correct byte ordering.
 
-### Length of Assignment
-This assignment is considerably harder than the first 2 labs, so get started early.
-
-In our reference solution, we added 520 lines of C, including whitespace and comments:
-```no-highlight
-> wc -l /usr/class/cs144/src/router/*.c | tail -1
- 1585 total
-> wc -l ~/cs144/router/solution/*.c | tail -1
- 2104 total
-```
-Of course, your solution may need fewer or more lines of code, but this gives you a rough idea of the size of the assignment to a first approximation.
-
-### Reference Binary
-
-To help you debug your topologies and understand the required behavior we provide a reference binary and you can find it at  *~/cs144_lab3/sr_solution* in your directory:
-
-We have talked about how to use it in the "Test Connectivity of Your Emulated Topology" section, please refer to the instructions there. 
-
 ## Required Functionality
 
 * The router must successfully route packets between the Internet and the application servers.
