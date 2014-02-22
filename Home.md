@@ -18,10 +18,16 @@ If the router is functioning correctly, all of the following operations should w
 Additional requirements are laid out in the 'Requirements' section.
 
 ## Mininet
-This assignment runs on top of Mininet. Mininet allows you to emulate a topology on a single machine. It provides the needed isolation between the emulated nodes so that your router node can process and forward real Ethernet frames between the hosts like a real router. You don't have to know how Mininet works to complete this assignment, but more information about Mininet (if you're curious) is available [here](http://mininet.org). 
+This project runs on top of Mininet. Mininet allows you to emulate a topology on a single machine. It provides the needed isolation between the emulated nodes so that your router node can process and forward real Ethernet frames between the hosts like a real router. 
 
-## Get Started
-### Environment Setup
+For this project, we will provide each team with an EC2 instance that is running all the necessary Mininet software. You will receive an e-mail with the hostname of your EC2 instance, which we will refer to as `$EC2_HOST` in this document. You will be logging into this machine to run the Mininet software **but you should not do any development on that machine**. You should also **not clone your GitHub repository on that machine**. You should do all your work on a CS machine, or on your machine. You will only use the EC2 instance to run Mininet, which your project will need to emulate a network topology (your code, running on your machine, will seamlessly connect to Mininet on the EC2 machine).
+
+You don't have to know how Mininet works to complete this project, but more information about Mininet (if you're curious) is available [here](http://mininet.org). If you are feeling adventurous and want to set up Mininet on your own machine, please see the [[Mininet Host Setup]] page.
+
+
+## Getting Started
+
+First of all, make sure you [add the Simple Router code](https://github.com/uchicago-cs/cmsc23300/wiki/Uploading-the-initial-code-to-your-repository) to your repository.
 Please refer to [[Environment Setup]] for setting up the environment.
 
 ### Check Out Starter Code
