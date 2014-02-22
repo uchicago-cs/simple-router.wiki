@@ -2,16 +2,21 @@ The EC2 instances we provide are Ubuntu 12.04 machines (AMI: ami-a73264ce). Mini
 
     sudo apt-get update
     sudo apt-get install -y git vim-nox python-setuptools flex bison traceroute python2.7-dev tmux
+    
     git clone git://github.com/mininet/mininet
     cd mininet
     ./util/install.sh -fnv
+    
     cd ~
     git clone http://github.com/noxrepo/pox
+    cd pox
     git checkout angler
+    
     cd ~
     git clone git://github.com/dound/ltprotocol.git
     cd ltprotocol 
     sudo python setup.py install
+    
     cd ~
     git clone https://github.com/uchicago-cs/simple-router.git
 
