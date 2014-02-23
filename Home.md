@@ -1,7 +1,7 @@
 This project is based on the [Simple Router assignment](https://github.com/mininet/mininet/wiki/Simple-Router) from Mininet.
 
 ##Introduction
-In this lab assignment you will be writing a simple router with a static routing table. Your router will receive raw Ethernet frames. It will process the packets just like a real router, then forward them to the correct outgoing interface. We’ll make sure you receive the Ethernet frames; your job is to create the forwarding logic so packets go to the correct interface.
+In this project you will be writing a simple router with a static routing table. Your router will receive raw Ethernet frames. It will process the packets just like a real router, then forward them to the correct outgoing interface. We’ll make sure you receive the Ethernet frames; your job is to create the forwarding logic so packets go to the correct interface.
 
 Your router will route real packets from a emulated host (client) to two emulated application servers (http server 1/2) sitting behind your router. The application servers are each running an HTTP server. When you have finished the forwarding path of your router, you should be able to access these servers using regular client software. In addition, you should be able to ping and traceroute to and through a functioning Internet router. A sample routing topology is shown below:
 
@@ -201,7 +201,7 @@ Saving to: `index.html'
 ```
 If you look at the contents of the `~/simple-router/` directory on your EC2 hosts, you will be able to see the index.html file.
 
-In this assignment, you will replicate the functionality of sr_solution. To help you get started, we provide some starter code described in the following section.
+In this project, you will replicate the functionality of sr_solution. To help you get started, we provide some starter code described in the following section.
 
 ## Starter Code 
 You should now have all the pieces needed to build and run the router:
@@ -274,7 +274,7 @@ then inside the newly popped xterm,
 ```
 
 ## General Forwarding Logic
-To get you started, an outline of the forwarding logic for a router follows, although it does not contain all the details. There are two main parts to this assignment: [Handling ARP](#wiki-address-resolution-protocol) and [IP forwarding](#wiki-ip-forwarding)
+To get you started, an outline of the forwarding logic for a router follows, although it does not contain all the details. There are two main parts to this project: [Handling ARP](#wiki-address-resolution-protocol) and [IP forwarding](#wiki-ip-forwarding)
 
 ### IP Forwarding
 
@@ -296,7 +296,7 @@ You are given a raw Ethernet frame and have to send raw Ethernet frames. You sho
 Before operating on an IP packet, you should verify its checksum and make sure it meets the minimum length of an IP packet. You should understand how to find the longest prefix match of a destination IP address in the routing table described in the "Getting Started" section. If you determine that a datagram should be forwarded, you should correctly decrement the TTL field of the header and recompute the checksum over the changed header before forwarding it to the next hop.
 
 ### Internet Control Message Protocol
-ICMP is a simple protocol that can send control information to a host. In this assignment, your router will use ICMP to send messages back to a sending host. You will need to properly generate the following ICMP messages (including the ICMP header checksum) in response to the sending host under the following conditions:
+ICMP is a simple protocol that can send control information to a host. In this project, your router will use ICMP to send messages back to a sending host. You will need to properly generate the following ICMP messages (including the ICMP header checksum) in response to the sending host under the following conditions:
 
 * Echo reply (type 0)
 Sent in response to an echo request (ping) to one of the router's interfaces. (This is only for echo requests to any of the router's IPs. An echo request sent elsewhere should be forwarded to the next hop address as usual.)
@@ -351,7 +351,7 @@ You *should not* free the buffer given to you in sr_handlepacket (this is why th
 ```no-highlight
 void sr_arpcache_sweepreqs(struct sr_instance *sr)
 ```
-The assignment requires you to send an ARP request about once a second until a reply comes back or we have sent five requests. This function is defined in `sr_arpcache.c` and called every second, and you should add code that iterates through the ARP request queue and re-sends any outstanding ARP requests that haven't been sent in the past second. If an ARP request has been sent 5 times with no response, a destination host unreachable should go back to all the sender of packets that were waiting on a reply to this ARP request.
+The project requires you to send an ARP request about once a second until a reply comes back or we have sent five requests. This function is defined in `sr_arpcache.c` and called every second, and you should add code that iterates through the ARP request queue and re-sends any outstanding ARP requests that haven't been sent in the past second. If an ARP request has been sent 5 times with no response, a destination host unreachable should go back to all the sender of packets that were waiting on a reply to this ARP request.
 
 ## Data Structures
 
