@@ -206,8 +206,6 @@ In this project, you will replicate the functionality of sr_solution. To help yo
 ## Starter Code 
 You should now have all the pieces needed to build and run the router:
 
-A routing table file that corresponds to the routing table for the router node in that topology, which we'll call _rtable_.
-
 ### The starter source code
 
 Make sure that you have [uploaded the Simple Router code](https://github.com/uchicago-cs/cmsc23300/wiki/Uploading-the-initial-code-to-your-repository) to your repository.
