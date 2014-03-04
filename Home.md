@@ -402,3 +402,16 @@ Below are some functions you may find useful:
 * The router must queue all packets waiting for outstanding ARP replies. If a host does not respond to 5 ARP requests, the queued packet is dropped and an ICMP host unreachable message is sent back to the source of the queued packet.
 * The router must not needlessly drop packets (for example when waiting for an ARP reply)
 * The router must enforce guarantees on timeouts--that is, if an ARP request is not responded to within a fixed period of time, the ICMP host unreachable message is generated even if no more packets arrive at the router. (Note: You can guarantee this by implementing the `sr_arpcache_sweepreqs` function in `sr_arpcache.c` correctly.)
+
+## Tests
+
+The `tests/` directory contains a script that can be useful to test your implementation. It will run several commands through Mininet to check whether your implementation works correctly. To run this tests, we suggest you do the following:
+
+* Make sure Mininet and POX are running on your EC2 instance.
+* Make sure your router is running, and that it is configured to use the EC2 instance.
+* Once this is done, run the following from the `~/simple-router/` directory _in a separate terminal on your EC2 instance_ (yes, you are running `run_mininet.sh` twice; this is ok):
+
+        cat tests/tests.mn | ./run_mininet.sh | tee tests.out
+
+* If your implementation is correct, you should see output similar to the one in `tests/tests_expected_output.txt`. Note that your output will not match exactly, since the delays in the pings will be different.
+
