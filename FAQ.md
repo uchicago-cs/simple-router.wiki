@@ -28,5 +28,7 @@ Mininet does not enforce the minimum Ethernet frame size. So, if you see this:
 
 That is likely an Ethernet frame with an ARP payload (14 bytes for the Ethernet header + 28 bytes for the ARP packet = 42 bytes total)
 
+### I get an error message saying `** Error: packet is wayy to short`. Didn't you just say Mininet doesn't enforce the minimum Ethernet frame size?
 
+Yes, I did. That error message is generated when you call `sr_send_packet` with a packet that is smaller than an Ethernet header (as specified in the `len` parameter). If you're using `sizeof` to compute the value of that parameter, make sure you're computing the size of the header structs, not the size of a *pointer* to the struct.
 
