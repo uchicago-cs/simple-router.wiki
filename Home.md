@@ -20,7 +20,7 @@ Additional requirements are laid out in the 'Requirements' section.
 ## Mininet
 This project runs on top of Mininet. Mininet allows you to emulate a topology on a single machine. It provides the needed isolation between the emulated nodes so that your router node can process and forward real Ethernet frames between the hosts like a real router. 
 
-For this project, we will provide each team with an EC2 instance (a virtual machine running on Amazon EC2) that is running all the necessary Mininet software. You will receive an e-mail with the hostname of your EC2 instance, which we will refer to as `$EC2_HOST` in this document. This e-mail will also include your username and password on that machine.
+For this project, we will provide each team with an EC2 instance (a virtual machine running on Amazon EC2) that is running all the necessary Mininet software. A Piazza post will provide instructions on how to obtain the hostname of your EC2 instance, which we will refer to as `$EC2_HOST` in this document.
 
 You will be SSH'ing into this machine to run the Mininet software **but you should not do any development on that machine**. You should also **not clone your GitHub repository on that machine**. You should do all your work on a CS machine, or on your machine. You will only use the EC2 instance to run Mininet, which your project will need to emulate a network topology (your code, running on your machine, will seamlessly connect to Mininet on the EC2 machine).
 
