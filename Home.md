@@ -402,10 +402,9 @@ Below are some functions you may find useful:
 
 ### ARP
 
-* 10 points: The router correctly responds to ARP requests
+* 15 points: The router correctly responds to ARP requests
 * 15 points: The router generates correct ARP requests (given a packet where the destination MAC address is unknown)
-* 10 points: The router maintains an ARP cache whose entries are invalidated after a timeout period.
-* 10 points: The router queues all packets waiting for outstanding ARP replies (and sends those packets when the ARP reply is received; if no host replies after 5 ARP requests, the packet is dropped, and an ICMP host unreachable message is sent back)
+* 15 points: The router maintains an ARP cache and queues all packets waiting for outstanding ARP replies (and sends those packets when the ARP reply is received; if no host replies after 5 ARP requests, the packet is dropped, and an ICMP host unreachable message is sent back)
 
 ### Complete functionality
 
