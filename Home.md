@@ -259,7 +259,7 @@ Mininet provides direct access to each emulated node. Take server1 as an example
 mininet> server1 sudo tcpdump -n -i server1-eth0
 ```
 
-or you can bring up a terminal inside server1 by
+or you can bring up a terminal inside server1 by running this:
 
 ```no-highlight
 mininet> xterm server1
@@ -393,15 +393,24 @@ Below are some functions you may find useful:
 
 ## Required Functionality
 
-* The router must successfully route packets between the Internet and the application servers.
-* The router must correctly handle ARP requests and replies.
-* The router must correctly handle traceroutes through it (where it is not the end host) and to it (where it is the end host).
-* The router must respond correctly to ICMP echo requests.
-* The router must handle TCP/UDP packets sent to one of its interfaces. In this case the router should respond with an ICMP port unreachable.
-* The router must maintain an ARP cache whose entries are invalidated after a timeout period (timeouts should be on the order of 15 seconds).
-* The router must queue all packets waiting for outstanding ARP replies. If a host does not respond to 5 ARP requests, the queued packet is dropped and an ICMP host unreachable message is sent back to the source of the queued packet.
-* The router must not needlessly drop packets (for example when waiting for an ARP reply)
-* The router must enforce guarantees on timeouts--that is, if an ARP request is not responded to within a fixed period of time, the ICMP host unreachable message is generated even if no more packets arrive at the router. (Note: You can guarantee this by implementing the `sr_arpcache_sweepreqs` function in `sr_arpcache.c` correctly.)
+### ICMP
+
+* 15 points: The router responds correctly to ICMP echo requests.
+* 10 points: The router handles TCP/UDP packets sent to one of its interfaces (responding with an ICMP port unreachable).
+* 10 points: The router correctly handles traceroutes to it (where it is the end host).
+
+
+### ARP
+
+* 10 points: The router correctly responds to ARP requests
+* 15 points: The router generates correct ARP requests (given a packet where the destination MAC address is unknown)
+* 10 points: The router maintains an ARP cache whose entries are invalidated after a timeout period.
+* 10 points: The router queues all packets waiting for outstanding ARP replies (and sends those packets when the ARP reply is received; if no host replies after 5 ARP requests, the packet is dropped, and an ICMP host unreachable message is sent back)
+
+### Complete functionality
+
+* 10 points: The router correctly handles traceroutes through it (where it is not the end host)
+* 10 points: The router can successfully route packets between the client and the application servers. 
 
 ## Tests
 
@@ -414,4 +423,3 @@ The `tests/` directory contains a script that can be useful to test your impleme
         cat tests/tests.mn | ./run_mininet.sh | tee tests.out
 
 * If your implementation is correct, you should see output similar to the one in `tests/tests_expected_output.txt`. Note that your output will not match exactly, since the delays in the pings will be different.
-
