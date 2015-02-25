@@ -220,7 +220,7 @@ make
 
 ### Configuration Files
 There are two configuration files. 
-* `IP_CONFIG`: Listed out the IP addresses assigned to the emulated hosts. 
+* `IP_CONFIG`: List of emulated hosts and their IP addresses.
 * `router/rtable` (also linked to `rtable`): The static routing table used for the simple router. 
 
 The default `IP_CONFIG` and `rtable` should look like the following:
